@@ -773,6 +773,7 @@ export function CharacterOverlay() {
   }, [])
 
   const handleMenuOpen = useCallback(() => {
+    window.electronAPI.window.expandMenu(0)
     setMenuOpen(true)
   }, [])
 
@@ -782,9 +783,10 @@ export function CharacterOverlay() {
   }, [])
 
   const handleMenuClose = useCallback(() => {
-    // Delay clip shrink until Rive close animation finishes
+    // Delay shrink until Rive close animation finishes
     setTimeout(() => {
       setMenuOpen(false)
+      window.electronAPI.window.collapseMenu()
     }, 350)
   }, [])
 

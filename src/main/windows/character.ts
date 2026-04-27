@@ -4,17 +4,17 @@ import { IPC } from '../../shared/ipc-channels'
 
 let characterWindow: BrowserWindow | null = null
 
-export function createCharacterWindow(): BrowserWindow {
-  const { width: screenWidth } = screen.getPrimaryDisplay().workAreaSize
+export const COLLAPSED_HEIGHT = 200
+export const EXPANDED_HEIGHT = 980
 
-  // Start at full expanded height (180 base + 800 menu) to avoid resize artifacts.
-  // CSS clip controls visible area; transparent pixels pass through mouse events on macOS.
-  const fullHeight = 980
+export function createCharacterWindow(): BrowserWindow {
+  const { width: screenWidth, height: screenHeight } = screen.getPrimaryDisplay().workAreaSize
+
   characterWindow = new BrowserWindow({
     width: 200,
-    height: fullHeight,
-    x: screenWidth - 250,
-    y: 50 - 800,
+    height: COLLAPSED_HEIGHT,
+    x: screenWidth - 300,
+    y: 100,
     transparent: true,
     frame: false,
     alwaysOnTop: true,
