@@ -1,4 +1,4 @@
-import type { Message } from '../../shared/types'
+import type { Message, InventoryState, EquippedItems, OwnedItem, ItemType, CraftableInfo, CraftResult, Rarity } from '../../shared/types'
 
 export interface ElectronAPI {
   chat: {
@@ -19,6 +19,7 @@ export interface ElectronAPI {
   }
   assets: {
     loadRive(filename: string): Promise<ArrayBuffer | null>
+    loadItemIcon(itemId: string): Promise<string | null>
   }
   input: {
     onTap(callback: (side: 'left' | 'right') => void): () => void
@@ -30,6 +31,19 @@ export interface ElectronAPI {
     getPosition(): Promise<{ x: number; y: number; width: number; height: number } | undefined>
     setIgnoreMouse(ignore: boolean): void
     moveBy(dx: number, dy: number): void
+    expandMenu(menuHeight: number): void
+    collapseMenu(): void
+    onBlur(callback: () => void): () => void
+  }
+  inventory: {
+    getState(): Promise<InventoryState>
+    addItem(itemId: string): Promise<OwnedItem | null>
+    removeItem(itemId: string): Promise<boolean>
+    equip(itemId: string): Promise<EquippedItems | null>
+    unequip(slot: ItemType): Promise<EquippedItems>
+    getEquipped(): Promise<EquippedItems>
+    getCraftable(): Promise<CraftableInfo[]>
+    craft(rarity: Rarity): Promise<CraftResult | null>
   }
 }
 

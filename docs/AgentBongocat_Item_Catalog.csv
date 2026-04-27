@@ -1,0 +1,13 @@
+Category,Item ID,Name,Rive Binding Key,Rive ID,Rarity,SVG Icon,Description
+Skin,skin_00,Default Skin,item_skin_id,0,common,skin_00.svg,기본 스킨 (브라운 고양이)
+Skin,skin_01,Skin 01,item_skin_id,1,uncommon,skin_01.svg,대체 스킨
+Skin,skin_02,Calico Cat,item_skin_id,2,uncommon,skin_02.svg,삼색 고양이
+Skin,skin_03,Ara Cat,item_skin_id,3,legendary,skin_03.svg,아라 고양이 (전설)
+Hat,hat_00,No Hat,item_hat_id,0,common,없음,모자 미착용
+Hat,hat_01,Pink Ribbon,item_hat_id,1,common,hat_01.svg,핑크 리본
+Hat,hat_02,Black Ribbon,item_hat_id,2,common,hat_02.svg,블랙 리본
+Hat,hat_03,Flower Crown,item_hat_id,3,uncommon,hat_03.svg,꽃 왕관
+Face,face_00,No Face,item_face_id,0,common,없음,얼굴 장식 미착용
+Face,face_01,Hip Style Sunglasses,item_face_id,1,rare,face_01.svg,힙한 선글라스
+Face Skin,face_skin_00,No Face Skin,item_face_skin_id,0,common,없음,얼굴 스킨 미착용
+Face Skin,face_skin_01,Whiskers,item_face_skin_id,1,common,face_skin_01.svg,수염

@@ -17,6 +17,7 @@ export const IPC = {
 
   // Assets
   ASSET_LOAD_RIVE: 'asset:load-rive',
+  ASSET_LOAD_ITEM_ICON: 'asset:load-item-icon',
 
   // Global Input
   INPUT_TAP: 'input:tap',
@@ -28,4 +29,17 @@ export const IPC = {
   WINDOW_GET_POSITION: 'window:get-position',
   WINDOW_SET_IGNORE_MOUSE: 'window:set-ignore-mouse',
   WINDOW_MOVE_BY: 'window:move-by',
+  WINDOW_EXPAND_MENU: 'window:expand-menu',
+  WINDOW_COLLAPSE_MENU: 'window:collapse-menu',
+  WINDOW_BLUR: 'window:blur',
+
+  // Inventory
+  INVENTORY_GET_STATE: 'inventory:get-state',
+  INVENTORY_ADD_ITEM: 'inventory:add-item',
+  INVENTORY_REMOVE_ITEM: 'inventory:remove-item',
+  INVENTORY_EQUIP: 'inventory:equip',
+  INVENTORY_UNEQUIP: 'inventory:unequip',
+  INVENTORY_GET_EQUIPPED: 'inventory:get-equipped',
+  INVENTORY_GET_CRAFTABLE: 'inventory:get-craftable',
+  INVENTORY_CRAFT: 'inventory:craft',
 } as const

@@ -8,6 +8,11 @@
   box-sizing: border-box;
 }
 
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
 /* Transparent background for character window */
 html.character-window,
 html.character-window body {
@@ -26,6 +31,11 @@ html.chat-window body {
 
 body {
   user-select: none;
+}
+
+html.character-window *,
+html.character-window *:hover {
+  cursor: default !important;
 }
 
 /* Custom scrollbar */
@@ -99,3 +109,4 @@ body {
 .markdown-content li {
   margin-bottom: 0.25em;
 }
+

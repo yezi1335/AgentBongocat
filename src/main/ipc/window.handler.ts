@@ -24,4 +24,15 @@ export function registerWindowHandlers(): void {
       win.setPosition(x + dx, y + dy)
     }
   })
+
+  // Menu expand/collapse: no-ops — window starts at full size, CSS clip controls visibility
+  ipcMain.on(IPC.WINDOW_EXPAND_MENU, () => {})
+  ipcMain.on(IPC.WINDOW_COLLAPSE_MENU, () => {})
+
+  ipcMain.on(IPC.WINDOW_SET_IGNORE_MOUSE, (_event, ignore: boolean) => {
+    const win = getCharacterWindow()
+    if (win) {
+      win.setIgnoreMouseEvents(ignore, { forward: true })
+    }
+  })
 }

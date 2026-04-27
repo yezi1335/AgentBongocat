@@ -32,6 +32,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   },
   assets: {
     loadRive: (filename: string) => ipcRenderer.invoke(IPC.ASSET_LOAD_RIVE, filename),
+    loadItemIcon: (itemId: string) => ipcRenderer.invoke(IPC.ASSET_LOAD_ITEM_ICON, itemId),
   },
   input: {
     onTap: (callback: (side: 'left' | 'right') => void) => {
@@ -51,5 +52,22 @@ contextBridge.exposeInMainWorld('electronAPI', {
     getPosition: () => ipcRenderer.invoke(IPC.WINDOW_GET_POSITION),
     setIgnoreMouse: (ignore: boolean) => ipcRenderer.send(IPC.WINDOW_SET_IGNORE_MOUSE, ignore),
     moveBy: (dx: number, dy: number) => ipcRenderer.send(IPC.WINDOW_MOVE_BY, dx, dy),
+    expandMenu: (menuHeight: number) => ipcRenderer.send(IPC.WINDOW_EXPAND_MENU, menuHeight),
+    collapseMenu: () => ipcRenderer.send(IPC.WINDOW_COLLAPSE_MENU),
+    onBlur: (callback: () => void) => {
+      const handler = () => callback()
+      ipcRenderer.on(IPC.WINDOW_BLUR, handler)
+      return () => ipcRenderer.removeListener(IPC.WINDOW_BLUR, handler)
+    },
+  },
+  inventory: {
+    getState: () => ipcRenderer.invoke(IPC.INVENTORY_GET_STATE),
+    addItem: (itemId: string) => ipcRenderer.invoke(IPC.INVENTORY_ADD_ITEM, itemId),
+    removeItem: (itemId: string) => ipcRenderer.invoke(IPC.INVENTORY_REMOVE_ITEM, itemId),
+    equip: (itemId: string) => ipcRenderer.invoke(IPC.INVENTORY_EQUIP, itemId),
+    unequip: (slot: string) => ipcRenderer.invoke(IPC.INVENTORY_UNEQUIP, slot),
+    getEquipped: () => ipcRenderer.invoke(IPC.INVENTORY_GET_EQUIPPED),
+    getCraftable: () => ipcRenderer.invoke(IPC.INVENTORY_GET_CRAFTABLE),
+    craft: (rarity: string) => ipcRenderer.invoke(IPC.INVENTORY_CRAFT, rarity),
   },
 })
